@@ -57,3 +57,36 @@ class DataManager:
 
     def unload_data(self):
         self.filemanager.save_data_to_file(self.filename, self.data)
+
+
+class MusicManager(DataManager):
+
+    @validate_str
+    def add_data(self, band, album):
+        if band in self.data:
+            if album in self.data[band]:
+                raise ValueError('Альбом уже находится в списке')
+            self.data[band].append(album)
+        else:
+            self.data[band] = [album]
+        return band, album
+
+    @validate_str
+    def edit_data(self, band, old_album, new_album):
+        if new_album in self.data[band]:
+            raise ValueError('Альбом уже находится в списке')
+        idx = self.data[band].index(old_album)
+        self.data[band][idx] = new_album
+
+    @validate_str
+    def clear(self, band):
+        self.data[band].clear()
+
+    def print_data(self):
+        if not self.data:
+            print('Словарь пуст')
+            return
+        for band, album_list in self.data.items():
+            print(band)
+            for album in album_list:
+                print(f'\t{album}')
