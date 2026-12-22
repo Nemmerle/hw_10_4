@@ -53,9 +53,7 @@ class DataManager:
             print(f'{k}: {v}')
 
     def load_data(self):
-        pass
-        # TODO
+        self.data = self.filemanager.get_data_from_file(self.filename)
 
     def unload_data(self):
-        pass
-        # TODO
+        self.filemanager.save_data_to_file(self.filename, self.data)
