@@ -6,6 +6,14 @@ class DataManager:
         else:
             self.data = data
 
+    @staticmethod
+    def validate_str(value):
+        if not isinstance(value, str):
+            raise TypeError('Не является строкой')
+        if not value.strip():
+            raise ValueError('Пустая строка')
+        return value.strip()
+
     def add_data(self, key, value):
         pass
         # TODO
