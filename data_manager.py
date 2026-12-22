@@ -15,8 +15,12 @@ class DataManager:
         return value.strip()
 
     def add_data(self, key, value):
-        pass
-        # TODO
+        key = self.validate_str(key)
+        value = self.validate_str(value)
+        if key in self.data:
+            raise ValueError(f'{key} уже содержится в словаре')
+        self.data[key] = value
+
 
     def remove_data(self, key):
         pass
