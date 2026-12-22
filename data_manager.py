@@ -53,7 +53,10 @@ class DataManager:
             print(f'{k}: {v}')
 
     def load_data(self):
-        self.data = self.filemanager.get_data_from_file(self.filename)
+        data = self.filemanager.get_data_from_file(self.filename)
+        if data is None:
+            raise ValueError('Ошибка данных')
+        self.data = data
 
     def unload_data(self):
         self.filemanager.save_data_to_file(self.filename, self.data)
