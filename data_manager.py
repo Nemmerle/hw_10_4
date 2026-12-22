@@ -18,7 +18,7 @@ class DataManager:
         key = self.validate_str(key)
         value = self.validate_str(value)
         if key in self.data:
-            raise ValueError(f'{key} уже содержится в словаре')
+            raise ValueError(f'Добавление невозможно, {key} - уже содержится в словаре')
         self.data[key] = value
 
     def remove_data(self, key):
