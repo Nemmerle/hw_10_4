@@ -30,8 +30,11 @@ class DataManager:
         return self.data.get(key)
 
     def edit_data(self, key, new_value):
-        pass
-        # TODO
+        key = self.validate_str(key)
+        new_value = self.validate_str(new_value)
+        if key not in self.data:
+            raise ValueError(f'Изменение невозможно, {key} - не содержится в словаре')
+        self.data[key] = new_value
 
     def load_data(self):
         pass
