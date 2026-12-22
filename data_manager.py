@@ -1,3 +1,22 @@
+from functools import wraps
+
+
+def validate_str(func):
+    @wraps(func)
+    def wrapper(self, *args):
+        cleaned_args = []
+        for arg in args:
+            if not isinstance(arg, str):
+                raise TypeError('Не является строкой')
+            if not arg.strip():
+                raise ValueError('Пустая строка')
+            cleaned_args.append(arg.strip())
+
+        return func(self, *cleaned_args)
+
+    return wrapper
+
+
 class DataManager:
 
     def __init__(self, data=None):
@@ -6,32 +25,22 @@ class DataManager:
         else:
             self.data = data
 
-    @staticmethod
-    def validate_str(value):
-        if not isinstance(value, str):
-            raise TypeError('Не является строкой')
-        if not value.strip():
-            raise ValueError('Пустая строка')
-        return value.strip()
-
+    @validate_str
     def add_data(self, key, value):
-        key = self.validate_str(key)
-        value = self.validate_str(value)
         if key in self.data:
             raise ValueError(f'Добавление невозможно, {key} - уже содержится в словаре')
         self.data[key] = value
 
+    @validate_str
     def remove_data(self, key):
-        key = self.validate_str(key)
         return self.data.pop(key)
 
+    @validate_str
     def search_data(self, key):
-        key = self.validate_str(key)
         return self.data.get(key)
 
+    @validate_str
     def edit_data(self, key, new_value):
-        key = self.validate_str(key)
-        new_value = self.validate_str(new_value)
         if key not in self.data:
             raise ValueError(f'Изменение невозможно, {key} - не содержится в словаре')
         self.data[key] = new_value
