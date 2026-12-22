@@ -21,10 +21,9 @@ class DataManager:
             raise ValueError(f'{key} уже содержится в словаре')
         self.data[key] = value
 
-
     def remove_data(self, key):
-        pass
-        # TODO
+        key = self.validate_str(key)
+        return self.data.pop(key)
 
     def search_data(self, key):
         pass
