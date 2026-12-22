@@ -3,8 +3,10 @@ import pickle
 
 class PickleManager:
     def __init__(self, protocol=pickle.DEFAULT_PROTOCOL):
+        if not isinstance(protocol, int) or isinstance(protocol, bool):
+            raise TypeError('Значение протокола может быть только целым числом')
         if not 0 <= protocol <= pickle.HIGHEST_PROTOCOL:
-            raise ValueError(f'Неверное значение протокола')
+            raise ValueError('Неверное значение протокола')
         self.protocol = protocol
 
     def save_data_to_file(self, filename, data):
