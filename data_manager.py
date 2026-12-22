@@ -19,11 +19,10 @@ def validate_str(func):
 
 class DataManager:
 
-    def __init__(self, data=None):
-        if data is None:
-            self.data = {}
-        else:
-            self.data = data
+    def __init__(self, filemanager, filename):
+        self.filemanager = filemanager
+        self.filename = filename
+        self.data = {}
 
     @validate_str
     def add_data(self, key, value):
