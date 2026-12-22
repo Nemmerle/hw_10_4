@@ -45,6 +45,13 @@ class DataManager:
             raise ValueError(f'Изменение невозможно, {key} - не содержится в словаре')
         self.data[key] = new_value
 
+    def print_data(self):
+        if not self.data:
+            print('Словарь пуст')
+            return
+        for k, v in self.data.items():
+            print(f'{k}: {v}')
+
     def load_data(self):
         pass
         # TODO
