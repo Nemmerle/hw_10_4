@@ -26,8 +26,8 @@ class DataManager:
         return self.data.pop(key)
 
     def search_data(self, key):
-        pass
-        # TODO
+        key = self.validate_str(key)
+        return self.data.get(key)
 
     def edit_data(self, key, new_value):
         pass
