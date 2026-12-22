@@ -30,6 +30,7 @@ class DataManager:
         if key in self.data:
             raise ValueError(f'Добавление невозможно, {key} - уже содержится в словаре')
         self.data[key] = value
+        return key, value
 
     @validate_str
     def remove_data(self, key):
