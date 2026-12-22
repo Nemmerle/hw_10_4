@@ -42,7 +42,7 @@ class DataManager:
     @validate_str
     def edit_data(self, key, new_value):
         if key not in self.data:
-            raise ValueError(f'Изменение невозможно, {key} - не содержится в словаре')
+            raise KeyError(f'Изменение невозможно, {key} - не содержится в словаре')
         self.data[key] = new_value
 
     def print_data(self):
